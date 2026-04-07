@@ -412,15 +412,12 @@ def main():
         x='nta_dependency',
         y='execution_rate',
         color='execution_category',
-        hover_data=['lgu_name', 'province', 'lgu_type'],
+        custom_data=['lgu_name', 'province', 'lgu_type', 'execution_category', 'nta_dependency', 'execution_rate'],
         title='NTA Dependency vs Execution Rate',
         labels={
             'nta_dependency': 'NTA Dependency (%)',
             'execution_rate': 'Execution Rate (%)',
-            'execution_category': 'Execution Category',
-            'lgu_name': 'LGU',
-            'province': 'Province',
-            'lgu_type': 'Type'
+            'execution_category': 'Execution Category'
         },
         color_discrete_map={
             'High': '#28a745',
@@ -430,6 +427,17 @@ def main():
         size='execution_rate',
         size_max=15,
         opacity=0.7
+    )
+    
+    # Set custom hover template for exact field order
+    fig_scatter.update_traces(
+        hovertemplate='<b>LGU:</b> %{customdata[0]}<br>' +
+                      '<b>Province:</b> %{customdata[1]}<br>' +
+                      '<b>Type:</b> %{customdata[2]}<br>' +
+                      '<b>Execution Category:</b> %{customdata[3]}<br>' +
+                      '<b>NTA Dependency:</b> %{customdata[4]:.1f}%<br>' +
+                      '<b>Execution Rate:</b> %{customdata[5]:.1f}%<br>' +
+                      '<extra></extra>'
     )
     
     # Add reference lines
