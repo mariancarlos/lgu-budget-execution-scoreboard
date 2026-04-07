@@ -406,46 +406,58 @@ def main():
     # Charts
     st.header("📊 Analysis")
     
-    col_chart1, col_chart2 = st.columns(2)
+    # NTA Dependency vs Execution Rate scatter plot
+    fig_scatter = px.scatter(
+        df_filtered,
+        x='nta_dependency',
+        y='execution_rate',
+        color='execution_category',
+        hover_data=['lgu_name', 'province', 'lgu_type'],
+        title='NTA Dependency vs Execution Rate',
+        labels={
+            'nta_dependency': 'NTA Dependency (%)',
+            'execution_rate': 'Execution Rate (%)',
+            'execution_category': 'Execution Category',
+            'lgu_name': 'LGU',
+            'province': 'Province',
+            'lgu_type': 'Type'
+        },
+        color_discrete_map={
+            'High': '#28a745',
+            'Moderate': '#ffc107',
+            'Low': '#dc3545'
+        },
+        size='execution_rate',
+        size_max=15,
+        opacity=0.7
+    )
     
-    with col_chart1:
-        # Execution rate distribution
-        fig_exec = px.histogram(
-            df_filtered, 
-            x='execution_rate',
-            nbins=20,
-            title='Distribution of Execution Rates',
-            labels={'execution_rate': 'Execution Rate (%)', 'count': 'Number of LGUs'},
-            color='execution_category',
-            color_discrete_map={
-                'High': '#28a745',
-                'Moderate': '#ffc107',
-                'Low': '#dc3545'
-            }
-        )
-        fig_exec.update_layout(showlegend=False)
-        st.plotly_chart(fig_exec, use_container_width=True)
+    # Add reference lines
+    fig_scatter.add_hline(y=90, line_dash="dash", line_color="#28a745", 
+                          annotation_text="High Execution (90%)", annotation_position="right")
+    fig_scatter.add_hline(y=70, line_dash="dash", line_color="#ffc107", 
+                          annotation_text="Moderate Execution (70%)", annotation_position="right")
     
-    with col_chart2:
-        # NTA Dependency vs Execution Rate scatter
-        fig_scatter = px.scatter(
-            df_filtered,
-            x='nta_dependency',
-            y='execution_rate',
-            color='execution_category',
-            hover_data=['lgu_name', 'province'],
-            title='NTA Dependency vs Execution Rate',
-            labels={
-                'nta_dependency': 'NTA Dependency (%)',
-                'execution_rate': 'Execution Rate (%)'
-            },
-            color_discrete_map={
-                'High': '#28a745',
-                'Moderate': '#ffc107',
-                'Low': '#dc3545'
-            }
-        )
-        st.plotly_chart(fig_scatter, use_container_width=True)
+    fig_scatter.update_layout(
+        height=500,
+        xaxis_title="NTA Dependency (%)",
+        yaxis_title="Execution Rate (%)",
+        legend_title="Execution Category"
+    )
+    
+    st.plotly_chart(fig_scatter, use_container_width=True)
+    
+    # Add interpretation note
+    st.markdown("""
+    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: -10px;">
+        <strong>💡 How to read this chart:</strong><br>
+        Each point represents an LGU. The <strong>x-axis</strong> shows how much the LGU relies on national funding (NTA), 
+        while the <strong>y-axis</strong> shows how effectively they spend their budget. 
+        <span style="color: #28a745;">Green</span> = High execution (≥90%), 
+        <span style="color: #ffc107;">Yellow</span> = Moderate (70-90%), 
+        <span style="color: #dc3545;">Red</span> = Low (&lt;70%).
+    </div>
+    """, unsafe_allow_html=True)
     
     # LGU Scorecards
     st.header("🏛️ LGU Scorecards")
