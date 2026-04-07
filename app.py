@@ -450,7 +450,7 @@ def main():
     # Add interpretation note
     st.markdown("""
     <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: -10px;">
-        <strong>💡 How to read this chart:</strong><br>
+        <strong>How to read this scatter plot:</strong><br>
         Each point represents an LGU. The <strong>x-axis</strong> shows how much the LGU relies on national funding (NTA), 
         while the <strong>y-axis</strong> shows how effectively they spend their budget. 
         <span style="color: #28a745;">Green</span> = High execution (≥90%), 
@@ -485,11 +485,9 @@ def main():
             
             with col_main:
                 execution_color = get_execution_color(row['execution_category'])
-                barmm_badge = "🟢 BARMM" if row['is_barmm'] else ""
-                
                 st.markdown(f"""
                 <div class="scorecard">
-                    <h3>{row['lgu_name']}, {row['province']} {barmm_badge}</h3>
+                    <h3>{row['lgu_name']}, {row['province']}</h3>
                     <p style="color: #666; margin-top: -10px;">{row['lgu_type']} | {row['region']}</p>
                     <h2 style="color: {execution_color}; margin: 10px 0;">
                         {row['execution_rate']:.1f}% Execution
